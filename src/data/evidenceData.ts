@@ -43,8 +43,8 @@ export interface AuditedBounty {
 
 export const AUDIT_GENERATED_AT = "2026-12-26T22:06:47.578124+00:00";
 export const REDACTION_POLICY = "All CF-Ray suffixes, remote IPs, tokens, and credentials redacted.";
-export const BACKDROP_IMAGE_URL = '/src/assets/images/spiral_01_radar_1798328138109.webp';
-export const FALLBACK_HERO_URL = '/src/assets/images/spiral_02_docs_cube_1798328138890.webp';
+export const BACKDROP_IMAGE_URL = './src/assets/images/spiral_01_radar_1798328138109.webp';
+export const FALLBACK_HERO_URL = './src/assets/images/spiral_02_docs_cube_1798328138890.webp';
 
 export const PROBE_ENTRIES: ProbeEntry[] = [
   {

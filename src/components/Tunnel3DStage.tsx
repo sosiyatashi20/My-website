@@ -17,6 +17,7 @@ import {
   TODAY_PIPELINE_STAGES,
 } from '../data/evidenceData';
 import { ArchitectureMode, CINEMA_IMAGES } from './CinemaShowcaseStage';
+import { fetchArbitrumStatus, runProbeRequest } from '../lib/liveApi';
 
 // Pre-allocated scratch math helpers (zero GC inside animation loop)
 const _ndc = new THREE.Vector2();
@@ -29,19 +30,19 @@ const _lookTarget = new THREE.Vector3();
 const _clipNormal = new THREE.Vector3(0, 1, 0);
 
 // Exact verified local transparent WebP layer paths + exact uploaded Arbitrum PNG
-const LAYER_01_RADAR_URL = '/src/assets/images/layer_01_radar.webp';
-const LAYER_02_CUBE_URL = '/src/assets/images/layer_02_cube.webp';
-const LAYER_02_PAGE_URL = '/src/assets/images/layer_02_page.webp';
-const LAYER_03_SHIELD_URL = '/src/assets/images/layer_03_shield.webp';
-const LAYER_03_ROBOT_URL = '/src/assets/images/layer_03_robot.webp';
-const LAYER_04_HOURGLASS_URL = '/src/assets/images/layer_04_hourglass.webp';
-const LAYER_05_WALLET_OPEN_URL = '/src/assets/images/layer_05_wallet_open.webp';
-const LAYER_05_WALLET_FLAP_URL = '/src/assets/images/layer_05_wallet_flap.webp';
-const LAYER_05_GAUGE_URL = '/src/assets/images/layer_05_gauge.webp';
-const LAYER_06_BLOCK_URL = '/src/assets/images/layer_06_block.webp';
-const LAYER_07_PRINTER_URL = '/src/assets/images/layer_07_printer.webp';
-const WET_STONE_TEX_URL = '/src/assets/images/wet_stone_road_tex.webp';
-const ARBITRUM_FINALE_URL = '/assets/aistudio/arbitrum-finale-transparent_1__df38606a.png';
+const LAYER_01_RADAR_URL = './src/assets/images/layer_01_radar.webp';
+const LAYER_02_CUBE_URL = './src/assets/images/layer_02_cube.webp';
+const LAYER_02_PAGE_URL = './src/assets/images/layer_02_page.webp';
+const LAYER_03_SHIELD_URL = './src/assets/images/layer_03_shield.webp';
+const LAYER_03_ROBOT_URL = './src/assets/images/layer_03_robot.webp';
+const LAYER_04_HOURGLASS_URL = './src/assets/images/layer_04_hourglass.webp';
+const LAYER_05_WALLET_OPEN_URL = './src/assets/images/layer_05_wallet_open.webp';
+const LAYER_05_WALLET_FLAP_URL = './src/assets/images/layer_05_wallet_flap.webp';
+const LAYER_05_GAUGE_URL = './src/assets/images/layer_05_gauge.webp';
+const LAYER_06_BLOCK_URL = './src/assets/images/layer_06_block.webp';
+const LAYER_07_PRINTER_URL = './src/assets/images/layer_07_printer.webp';
+const WET_STONE_TEX_URL = './src/assets/images/wet_stone_road_tex.webp';
+const ARBITRUM_FINALE_URL = './assets/aistudio/arbitrum-finale-transparent_1__df38606a.png';
 
 // True 360-degree winding vertical dark wet stone spiral geometry (delicate refined scale)
 const SPIRAL_RADIUS = 3.2;
@@ -2001,9 +2002,7 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
       setQuickResult(null);
       try {
         if (action.kind === 'arbitrum') {
-          const r = await fetch('/api/arbitrum-status');
-          const d = await r.json();
-          if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+          const d = await fetchArbitrumStatus();
           setQuickResult({
             status: 200,
             latencyMs: d.latencyMs,
@@ -2011,23 +2010,22 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
             raw: JSON.stringify(d, null, 2),
           });
         } else {
-          const r = await fetch('/api/probe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ target: action.target, ua: action.ua, method: action.method }),
+          const d = await runProbeRequest({
+            target: action.target || 'bounty351',
+            ua: action.ua || 'python',
+            method: action.method || 'GET',
           });
-          const d = await r.json();
-          if (!r.ok) throw new Error(d.error || `HTTP ${r.status}`);
+          const tag = d.source === 'recorded' ? 'Verified Phase 1 recording: ' : 'Live reproduction confirmed: ';
           setQuickResult({
             status: d.status,
             latencyMs: d.latencyMs,
             bytes: d.bytes,
             summary:
               d.status === 403
-                ? `Live reproduction confirmed: Cloudflare blocked request with HTTP 403 (${d.bytes} B).`
+                ? `${tag}Cloudflare blocked request with HTTP 403 (${d.bytes} B).`
                 : d.status === 405
-                  ? `Live reproduction confirmed: GET /api/mcp returned empty HTTP 405 (Allow: ${d.allowMethods || 'POST, OPTIONS'}).`
-                  : `Live HTTP 200 response (${d.bytes.toLocaleString()} B · ${d.contentType || 'ok'}).`,
+                  ? `${tag}GET /api/mcp returned empty HTTP 405 (Allow: ${d.allowMethods || 'POST, OPTIONS'}).`
+                  : `${d.source === 'recorded' ? 'Verified Phase 1 HTTP 200' : 'Live HTTP 200'} response (${d.bytes.toLocaleString()} B · ${d.contentType || 'ok'}).`,
             raw: String(d.snippet || '').slice(0, 380),
           });
         }

@@ -1,33 +1,11 @@
 import { useState } from 'react';
 import { Activity, Check, Copy, Play, ShieldAlert, Zap } from 'lucide-react';
-
-interface LiveProbeResponse {
-  timestamp: string;
-  url: string;
-  method: string;
-  userAgent: string;
-  status: number;
-  statusText: string;
-  bytes: number;
-  latencyMs: number;
-  contentType: string;
-  server: string;
-  allowMethods: string;
-  cfRay: string;
-  snippet: string;
-  command: string;
-}
-
-interface ArbitrumLive {
-  probedAt: string;
-  rpc: string;
-  chainIdDec: number;
-  chainIdHex: string;
-  gasPriceWei: number;
-  gasPriceGwei: number;
-  blockNumber: number;
-  latencyMs: number;
-}
+import {
+  ArbitrumLive,
+  LiveProbeResponse,
+  fetchArbitrumStatus,
+  runProbeRequest,
+} from '../lib/liveApi';
 
 const TARGET_OPTIONS = [
   { key: 'robots', label: 'robots.txt', path: '/robots.txt' },
@@ -62,13 +40,7 @@ export function LiveErrorLab() {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/probe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ target: t, ua: u, method: m }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      const data = await runProbeRequest({ target: t, ua: u, method: m });
       setHistory((prev) => [data, ...prev].slice(0, 6));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Live probe request failed.');
@@ -80,9 +52,7 @@ export function LiveErrorLab() {
   const checkArbitrum = async () => {
     setArbBusy(true);
     try {
-      const res = await fetch('/api/arbitrum-status');
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      const data = await fetchArbitrumStatus();
       setArbLive(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Arbitrum RPC check failed.');

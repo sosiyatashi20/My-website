@@ -35,13 +35,13 @@ export interface CinemaSceneItem {
 }
 
 export const CINEMA_IMAGES = {
-  radar: '/src/assets/images/spiral_01_radar_1798328138109.webp',
-  monoliths: '/src/assets/images/spiral_02_docs_cube_1798328138890.webp',
-  firewall: '/src/assets/images/spiral_03_shield_robot_1798328139197.webp',
-  hourglass: '/src/assets/images/spiral_04_hourglass_blindfold_1798328139807.webp',
-  vault: '/src/assets/images/spiral_05_wallet_gauge_1798328139432.webp',
-  uplink: '/src/assets/images/spiral_06_beam_blocks_1798328140489.webp',
-  orbital: '/src/assets/images/spiral_07_receipt_rings_1798328141027.webp',
+  radar: './src/assets/images/spiral_01_radar_1798328138109.webp',
+  monoliths: './src/assets/images/spiral_02_docs_cube_1798328138890.webp',
+  firewall: './src/assets/images/spiral_03_shield_robot_1798328139197.webp',
+  hourglass: './src/assets/images/spiral_04_hourglass_blindfold_1798328139807.webp',
+  vault: './src/assets/images/spiral_05_wallet_gauge_1798328139432.webp',
+  uplink: './src/assets/images/spiral_06_beam_blocks_1798328140489.webp',
+  orbital: './src/assets/images/spiral_07_receipt_rings_1798328141027.webp',
 };
 
 const TODAY_SCENES: CinemaSceneItem[] = [

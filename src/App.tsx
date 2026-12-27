@@ -380,7 +380,7 @@ export default function App() {
                           </div>
                         </div>
                         <img
-                          src="/src/assets/images/layer_07_printer.webp"
+                          src="./src/assets/images/layer_07_printer.webp"
                           alt="Thermal receipt printer outputting poidh Bounty #351 receipt"
                           loading="lazy"
                           decoding="async"
