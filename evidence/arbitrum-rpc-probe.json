@@ -1,0 +1,14 @@
+{
+  "probedAt": "2026-12-26T22:06:33.589141+00:00",
+  "rpc": "https://arb1.arbitrum.io/rpc",
+  "chainIdHex": "0xa4b1",
+  "chainIdDec": 42161,
+  "chainIdLatencyMs": 174.9,
+  "gasPriceHex": "0x1367490",
+  "gasPriceWei": 20346000,
+  "gasPriceGwei": 0.0203,
+  "gasLatencyMs": 168.7,
+  "blockHex": "0x2001b1c1",
+  "blockNumber": 536981953,
+  "blockLatencyMs": 163.0
+}

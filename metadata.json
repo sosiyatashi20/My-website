@@ -1,0 +1,6 @@
+{
+  "name": "Glass Pipeline — poidh #351 Field Report",
+  "description": "Interactive 3D scrollytelling empirical audit of poidh Arbitrum Bounty #351 autonomous agent onboarding, with live /data readiness inspector, redacted probes, and proposed API specs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
