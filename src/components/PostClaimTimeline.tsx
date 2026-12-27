@@ -50,7 +50,7 @@ const TIMELINE_EVENTS = [
 
 export function PostClaimTimeline() {
   return (
-    <section id="chapter-timeline" className="relative py-20 md:py-28 border-t border-slate-800/70">
+    <section id="chapter-timeline" className="relative py-20 md:py-28 border-t border-slate-800/70 bg-[#050811] isolate">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">

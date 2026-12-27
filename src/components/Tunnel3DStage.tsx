@@ -819,7 +819,7 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.28;
       renderer.localClippingEnabled = true;
-      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.75));
+      renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.shadowMap.enabled = false;
       renderer.setClearColor(0x0b1426, 1);
 
@@ -1642,8 +1642,15 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
       let tabVisible = !document.hidden;
       const io = new IntersectionObserver(
         (entries) => {
-          inViewRef.current = Boolean(entries[0]?.isIntersecting);
-          if (inViewRef.current && tabVisible) scheduleLoop();
+          const visible = Boolean(entries[0]?.isIntersecting);
+          inViewRef.current = visible;
+          if (visible && tabVisible) {
+            scheduleLoop();
+          } else if (!visible && frameId) {
+            cancelAnimationFrame(frameId);
+            window.clearTimeout(frameId);
+            frameId = 0;
+          }
         },
         { threshold: 0.01 }
       );
@@ -2045,7 +2052,7 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
         style={{ height: mode === 'today' ? '440vh' : '270vh' }}
       >
         {/* Sticky Full-Viewport 360° Cinematic Scene (details open cleanly BELOW the scene!) */}
-        <div className="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col">
+        <div className="sticky top-16 h-[calc(100vh-4rem)] w-full overflow-hidden flex flex-col bg-[#0b1426] isolate">
           {/* Minimal Top Mode Strip */}
           <div className="relative z-20 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-3 pb-1 flex flex-wrap items-center justify-between gap-2 shrink-0 pointer-events-none">
             <div className="pointer-events-auto">
@@ -2144,7 +2151,7 @@ export const Tunnel3DStage = React.forwardRef<Tunnel3DStageHandle, Tunnel3DStage
             <div
               onClick={() => setDetailOpen(false)}
               aria-hidden="true"
-              className="fixed inset-0 z-[65] bg-[#040812]/60 backdrop-blur-[1.5px]"
+              className="fixed inset-0 z-[65] bg-[#040812]/80"
             />
             <div
               role="dialog"

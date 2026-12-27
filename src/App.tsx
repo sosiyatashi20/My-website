@@ -109,7 +109,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#050811] text-slate-100 relative overflow-x-clip">
       {/* Top Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-slate-900/50" aria-hidden="true">
+      <div className="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-slate-900" aria-hidden="true">
         <div
           className="h-full origin-left bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-300"
           style={{ transform: `scaleX(${Math.max(0.01, scrollProgress)})` }}
@@ -117,7 +117,7 @@ export default function App() {
       </div>
 
       {/* Top Navigation Bar (Strict 3-zone contract) */}
-      <header className="fixed top-0 left-0 right-0 z-40 h-16 px-5 md:px-8 flex items-center justify-between gap-8 bg-[#050811]/90 border-b border-slate-800/70">
+      <header className="fixed top-0 left-0 right-0 z-40 h-16 px-5 md:px-8 flex items-center justify-between gap-8 bg-[#050811] border-b border-slate-800">
         <a
           href="#chapter-hero"
           className="font-display text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0"
@@ -174,7 +174,7 @@ export default function App() {
       </nav>
 
       {/* HERO SECTION: Scroll-Driven Vertical 360° Winding Wet-Stone Spiral (animated layered stations + exact Arbitrum PNG finale) */}
-      <section id="chapter-hero" className="relative pt-16 bg-[#050811]">
+      <section id="chapter-hero" className="relative pt-16 bg-[#050811] isolate">
         <Tunnel3DStage
           ref={stage3dRef}
           mode={archMode}
@@ -184,7 +184,7 @@ export default function App() {
           onZoomChange={setZoom}
           modeSwitchNode={
             <>
-              <div className="inline-flex items-center p-1 rounded-xl bg-[#070d1b]/92 border border-slate-700/70" role="group" aria-label="Toggle 3D spiral mode">
+              <div className="inline-flex items-center p-1 rounded-xl bg-[#070d1b] border border-slate-700/70" role="group" aria-label="Toggle 3D spiral mode">
                 <button
                   type="button"
                   onClick={() => setArchMode('today')}
@@ -210,7 +210,7 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="flex items-center gap-0.5 p-1 rounded-xl bg-[#070d1b]/92 border border-slate-700/70">
+              <div className="flex items-center gap-0.5 p-1 rounded-xl bg-[#070d1b] border border-slate-700/70">
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.1).toFixed(2))))}
@@ -236,11 +236,11 @@ export default function App() {
         />
 
         {/* Collapsible Bottom Control Dock */}
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 max-w-[94vw] flex flex-col items-center">
+        <div className="fixed bottom-4 inset-x-0 z-40 flex flex-col items-center pointer-events-none px-3">
           <button
             type="button"
             onClick={() => setDockOpen((v) => !v)}
-            className="mb-1 px-3 py-1 rounded-t-lg glass-panel text-[11px] font-mono-tabular text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
+            className="pointer-events-auto mb-1 px-3 py-1 rounded-t-lg glass-panel text-[11px] font-mono-tabular text-slate-300 hover:text-white inline-flex items-center gap-1 cursor-pointer"
             aria-expanded={dockOpen}
           >
             {dockOpen ? <ChevronDown className="w-3 h-3" /> : <ChevronUp className="w-3 h-3" />}
@@ -248,7 +248,7 @@ export default function App() {
           </button>
 
           {dockOpen && (
-            <div className="glass-panel-elevated rounded-xl px-2 py-1.5 flex items-center gap-1.5 shadow-2xl overflow-x-auto max-w-[94vw]">
+            <div className="pointer-events-auto glass-panel-elevated rounded-xl px-2 py-1.5 flex items-center gap-1.5 shadow-2xl overflow-x-auto max-w-[94vw]">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
@@ -292,7 +292,7 @@ export default function App() {
       </section>
 
       {/* CHAPTER 01: Discovery & Photorealistic Scene Cards */}
-      <section id="chapter-discovery" className="relative py-20 md:py-24 border-t border-slate-800/70 bg-[#050811]">
+      <section id="chapter-discovery" className="relative py-20 md:py-24 border-t border-slate-800/70 bg-[#050811] isolate">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-mono-tabular text-emerald-400 mb-2">

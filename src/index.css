@@ -16,16 +16,22 @@
   --arb-cyan: #4cb8ff;
 }
 
-html {
+html,
+body,
+#root {
   background-color: #050811;
+  color: #e8eef7;
+}
+
+html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: #050811;
-  color: #e8eef7;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, .font-display {
@@ -54,15 +60,24 @@ h1, h2, h3, h4, .font-display {
   background: rgba(148, 163, 184, 0.45);
 }
 
-/* Translucent editorial glass panels (solid/rgba only over WebGL canvas to stay GPU-fast) */
+/* Solid opaque editorial panels — prevents mobile GPU/WebView white tile flash on scroll */
 .glass-panel {
-  background: rgba(8, 14, 28, 0.84);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background-color: #080e1c;
+  border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
 .glass-panel-elevated {
-  background: rgba(10, 17, 34, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.22);
+  background-color: #0b1326;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+}
+
+section {
+  background-color: #050811;
+  isolation: isolate;
+}
+
+section:not(#chapter-hero) {
+  contain: layout style paint;
 }
 
 /* Accessible reduced-motion compliance */

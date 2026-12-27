@@ -129,7 +129,7 @@ export function RecommendationsSection() {
   };
 
   return (
-    <section id="chapter-specs" className="relative py-20 md:py-28 border-t border-slate-800/70">
+    <section id="chapter-specs" className="relative py-20 md:py-28 border-t border-slate-800/70 bg-[#050811] isolate">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="max-w-2xl mb-10">
           <p className="text-xs font-mono-tabular text-emerald-400 mb-2">
