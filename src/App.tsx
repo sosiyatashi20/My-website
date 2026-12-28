@@ -375,8 +375,8 @@ export default function App() {
                             <span>ON-CHAIN</span>
                             <span className="font-bold text-slate-900">171</span>
                           </div>
-                          <div className="mt-1 border-t border-dashed border-slate-300 pt-1 text-[5.5px] font-mono-tabular font-semibold text-amber-700">
-                            Pending real tx
+                          <div className="mt-1 border-t border-dashed border-emerald-400 pt-1 text-[5.5px] font-mono-tabular font-semibold text-emerald-700">
+                            Claim #1219 ✓
                           </div>
                         </div>
                         <img

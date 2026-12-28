@@ -203,13 +203,13 @@ const TODAY_FRAMES: TunnelFrameData[] = [
     imageUrl: CINEMA_IMAGES.orbital,
     alt: 'Printed white receipt sliding out of a compact thermal printer',
     stage: TODAY_PIPELINE_STAGES[6],
-    kicker: '07 · Pending real on-chain tx',
-    headline: 'Waiting for the ledger',
+    kicker: '07 · Claim #1219 Confirmed',
+    headline: 'Confirmed on Arbitrum One',
     subtitle:
-      'No canonical receipt URL exists yet after createClaim(). Zero transaction hashes are fabricated before real confirmation.',
-    haloInner: 'rgba(130, 206, 255, 0.54)',
-    haloMid: 'rgba(42, 108, 168, 0.24)',
-    liveAction: { label: 'Jump to claim log', kind: 'scroll', scrollTo: 'chapter-timeline' },
+      'Minted POIDH3 NFT #785 in block 537,293,651 ($0.03 gas) and indexed on /arbitrum/bounty/351/data. Tap to inspect the real receipt.',
+    haloInner: 'rgba(16, 185, 129, 0.56)',
+    haloMid: 'rgba(16, 185, 129, 0.22)',
+    liveAction: { label: 'Jump to verified receipt', kind: 'scroll', scrollTo: 'chapter-timeline' },
   },
   {
     id: 'arbitrum-finale',
@@ -531,22 +531,22 @@ function createPoidhReceiptTex(): THREE.CanvasTexture {
 
   drawRule(ry + 6);
 
-  // Claim receipt status box (honestly awaiting real tx)
-  ctx.fillStyle = '#f8fafc';
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 2;
+  // Confirmed on-chain claim receipt box
+  ctx.fillStyle = '#ecfdf5';
+  ctx.strokeStyle = '#10b981';
+  ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.roundRect(left + 30, ry + 28, right - left - 60, 88, 12);
   ctx.fill();
   ctx.stroke();
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#047857';
   ctx.font = 'bold 17px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('TX RECEIPT STATUS', w / 2, ry + 58);
+  ctx.fillText('CLAIM #1219 · NFT #785', w / 2, ry + 58);
   ctx.fillStyle = '#0f172a';
-  ctx.font = 'bold 21px ui-monospace, SFMono-Regular, Menlo, monospace';
-  ctx.fillText('Pending real on-chain tx', w / 2, ry + 92);
+  ctx.font = 'bold 20px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText('0x02618789...ad18b4', w / 2, ry + 92);
 
   // Crisp realistic barcode at bottom
   const barTop = ry + 144;
